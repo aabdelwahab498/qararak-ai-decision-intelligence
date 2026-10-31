@@ -1,0 +1,16 @@
+# Environment and credentials
+.env
+.env.*
+*.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local databases and logs
+*.log
+*.sqlite
+
+!.env.example

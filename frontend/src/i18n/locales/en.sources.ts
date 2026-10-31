@@ -1,0 +1,14 @@
+export const enSources = { similarReports: { title: "Similar reports & suggestions", description: "Reports related to your research to support a sound decision and proposals.", unavailable: "No similar reports are shown: the report search and recommendation service is not connected yet. Nothing is generated or suggested automatically.", hint: "Once connected, related reports will be listed with their sources, and every suggestion will require researcher review before use in a decision." }, researcherSources: {
+  title: "Researcher sources", description: "Sources for the alternatives comparison",
+  temporary: "Temporary attachments only: leaving this page or refreshing removes them. They are not saved or used to calculate rankings.",
+  link: "Source link", upload: "Upload files", library: "Evidence library", paste: "Paste source text",
+  name: "Source title", publisher: "Publisher / author", url: "Original source URL", text: "Source text", notes: "Researcher notes", alternative: "Related alternative / criterion", add: "Add source", cancel: "Cancel",
+  limits: "PDF, DOCX, TXT, MD, CSV, PNG, JPG, WEBP · up to 20 MB each · 10 files per batch. Up to 50 PDF pages per extraction; larger files must be split.",
+  empty: "No sources attached", invalid: "Enter a title and a valid HTTP/HTTPS link or non-empty source text.", duplicate: "This source is already attached.",
+  read: "Extract text", ocr: "Read with OCR", reading: "Reading source…", progress: "Reading progress", language: "OCR language", ar: "Arabic", en: "English", both: "Arabic + English",
+  original: "Original extracted text", editable: "Researcher-reviewed text", review: "Mark text as reviewed", reviewed: "Text reviewed by researcher — source reliability not verified", unreviewed: "Text not reviewed", remove: "Remove source", open: "Open original source", preview: "View original file", noText: "No text extracted. Try OCR for images or scanned PDFs.",
+  readFailed: "Could not read this file. Check its format, password protection, or OCR language download connection.", size: "File is empty, unsupported, or exceeds 20 MB.", pages: "This PDF exceeds 50 pages. Split it before extraction.",
+  ocrNotice: "OCR runs on this device and may misread text, numbers and tables. Review against the original. Language tools require an internet download.",
+  linkNotice: "Open the original link to read it, then paste its text or upload a downloaded copy. Automatic website retrieval is not connected.",
+  libraryEmpty: "No existing library sources are available. The evidence storage service is not connected.", libraryError: "Existing sources could not be loaded.", choose: "Attach selected source", select: "Existing source", none: "Choose a source", count: "Attached sources: {count}", failed: "Reading failed", file: "File", manual: "Manually entered text", fromLibrary: "Library source", sourceLink: "Link", downloaded: "Text extracted — review required",
+} };

@@ -1,0 +1,10 @@
+services:
+  backend:
+    image: "qararak-backend:library-20261031-133154"
+    environment:
+      ALLOWED_ORIGINS: "[\"http://localhost:4820\", \"http://localhost:4822\", \"http://localhost:4823\", \"https://qararak.nextnext-gen.com\"]"
+      RESEARCH_LIBRARY_PATH: /data/research-library
+    volumes:
+      - type: bind
+        source: "/srv/ai-decision-intelligence-staging/library-storage"
+        target: /data/research-library

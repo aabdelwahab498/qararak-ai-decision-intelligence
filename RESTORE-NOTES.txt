@@ -1,0 +1,11 @@
+QARARAK SOURCE SNAPSHOT
+Created UTC: 2026-10-31T13:53:08.532200+00:00
+Files: 366
+
+Included: application source and Compose definitions.
+Excluded: .env, credentials, database, uploaded research files.
+
+NOT YET A COMPLETE SERVER RESTORE BUNDLE.
+A separate encrypted data backup, configuration review,
+worker startup configuration and restore test are required.
+Inspect all source files for secrets before GitHub upload.

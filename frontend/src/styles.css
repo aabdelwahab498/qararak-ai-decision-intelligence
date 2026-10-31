@@ -1,0 +1,222 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * AI Decision Intelligence Platform — design tokens.
+ * Navy / deep-blue foundation, blue primary, restrained violet accent.
+ * All colors in oklch.
+ */
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-insight: var(--insight);
+  --color-insight-foreground: var(--insight-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.375rem;
+  /* Light: warm sand paper, charcoal ink, olive primary, desert-brass accent */
+  --background: oklch(0.968 0.012 90);
+  --foreground: oklch(0.23 0.012 130);
+  --card: oklch(0.99 0.006 90);
+  --card-foreground: oklch(0.23 0.012 130);
+  --popover: oklch(0.99 0.006 90);
+  --popover-foreground: oklch(0.23 0.012 130);
+  --primary: oklch(0.44 0.07 128);
+  --primary-foreground: oklch(0.98 0.01 95);
+  --secondary: oklch(0.925 0.018 92);
+  --secondary-foreground: oklch(0.28 0.03 130);
+  --muted: oklch(0.935 0.014 92);
+  --muted-foreground: oklch(0.48 0.02 120);
+  --accent: oklch(0.92 0.025 110);
+  --accent-foreground: oklch(0.3 0.05 130);
+  --insight: oklch(0.55 0.09 75);
+  --insight-foreground: oklch(0.98 0.01 90);
+  --success: oklch(0.5 0.1 150);
+  --success-foreground: oklch(0.98 0.01 150);
+  --warning: oklch(0.7 0.13 75);
+  --warning-foreground: oklch(0.27 0.05 70);
+  --destructive: oklch(0.52 0.19 27);
+  --destructive-foreground: oklch(0.98 0.005 27);
+  --border: oklch(0.87 0.02 95);
+  --input: oklch(0.85 0.02 95);
+  --ring: oklch(0.5 0.08 128);
+  --chart-1: oklch(0.44 0.07 128);
+  --chart-2: oklch(0.6 0.09 75);
+  --chart-3: oklch(0.38 0.04 160);
+  --chart-4: oklch(0.55 0.02 120);
+  --chart-5: oklch(0.52 0.15 27);
+  --flag-red: oklch(0.52 0.2 27);
+  --flag-white: oklch(0.97 0 0);
+  --flag-black: oklch(0.16 0 0);
+  --sidebar: oklch(0.24 0.03 145);
+  --sidebar-foreground: oklch(0.86 0.025 95);
+  --sidebar-primary: oklch(0.72 0.08 85);
+  --sidebar-primary-foreground: oklch(0.2 0.02 130);
+  --sidebar-accent: oklch(0.3 0.035 140);
+  --sidebar-accent-foreground: oklch(0.96 0.015 95);
+  --sidebar-border: oklch(0.32 0.03 140);
+  --sidebar-ring: oklch(0.72 0.08 85);
+  --pattern-ink: oklch(0.44 0.07 128 / 0.09);
+}
+
+.dark {
+  /* Dark: graphite/charcoal surfaces, forest sidebar, sand text */
+  --background: oklch(0.19 0.008 130);
+  --foreground: oklch(0.93 0.015 92);
+  --card: oklch(0.225 0.01 130);
+  --card-foreground: oklch(0.93 0.015 92);
+  --popover: oklch(0.225 0.01 130);
+  --popover-foreground: oklch(0.93 0.015 92);
+  --primary: oklch(0.68 0.09 125);
+  --primary-foreground: oklch(0.17 0.02 130);
+  --secondary: oklch(0.28 0.012 130);
+  --secondary-foreground: oklch(0.93 0.015 92);
+  --muted: oklch(0.26 0.01 130);
+  --muted-foreground: oklch(0.7 0.02 95);
+  --accent: oklch(0.29 0.02 130);
+  --accent-foreground: oklch(0.93 0.015 92);
+  --insight: oklch(0.76 0.09 80);
+  --insight-foreground: oklch(0.18 0.02 80);
+  --success: oklch(0.68 0.1 150);
+  --success-foreground: oklch(0.16 0.03 150);
+  --warning: oklch(0.78 0.12 78);
+  --warning-foreground: oklch(0.2 0.04 70);
+  --destructive: oklch(0.64 0.18 27);
+  --destructive-foreground: oklch(0.98 0.005 27);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.68 0.09 125);
+  --chart-1: oklch(0.68 0.09 125);
+  --chart-2: oklch(0.76 0.09 80);
+  --chart-3: oklch(0.6 0.05 160);
+  --chart-4: oklch(0.7 0.02 95);
+  --chart-5: oklch(0.64 0.18 27);
+  --flag-red: oklch(0.6 0.19 27);
+  --flag-white: oklch(0.92 0 0);
+  --flag-black: oklch(0.1 0 0);
+  --sidebar: oklch(0.16 0.015 145);
+  --sidebar-foreground: oklch(0.84 0.02 95);
+  --sidebar-primary: oklch(0.74 0.08 85);
+  --sidebar-primary-foreground: oklch(0.17 0.02 130);
+  --sidebar-accent: oklch(0.23 0.02 140);
+  --sidebar-accent-foreground: oklch(0.96 0.015 95);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.74 0.08 85);
+  --pattern-ink: oklch(0.76 0.09 80 / 0.07);
+}
+
+:root { --gold: oklch(0.62 0.1 80); --hero-scrim: oklch(0.14 0.012 140); }
+.dark { --gold: oklch(0.8 0.1 85); --hero-scrim: oklch(0.12 0.012 140); }
+
+@utility text-gold { color: var(--gold); }
+@utility border-gold { border-color: var(--gold); }
+@utility hero-scrim {
+  background: linear-gradient(to right, color-mix(in oklab, var(--hero-scrim) 92%, transparent) 0%, color-mix(in oklab, var(--hero-scrim) 70%, transparent) 45%, transparent 100%);
+  [dir="rtl"] & { background: linear-gradient(to left, color-mix(in oklab, var(--hero-scrim) 92%, transparent) 0%, color-mix(in oklab, var(--hero-scrim) 70%, transparent) 45%, transparent 100%); }
+}
+
+/* Gold selected-state indicator in the sidebar. */
+[data-sidebar="menu-button"][data-active="true"] {
+  box-shadow: inset 3px 0 0 var(--sidebar-primary);
+}
+[dir="rtl"] [data-sidebar="menu-button"][data-active="true"] {
+  box-shadow: inset -3px 0 0 var(--sidebar-primary);
+}
+
+/* Restrained Egyptian flag rule — thin tri-band highlight only. */
+@utility flag-rule {
+  height: 3px;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, var(--flag-red) 0 33.3%, var(--flag-white) 33.3% 66.6%, var(--flag-black) 66.6% 100%);
+}
+
+/* Subtle topographic contour lines (abstract, decorative). */
+@utility bg-topo {
+  background-image:
+    radial-gradient(ellipse at 85% 20%, transparent 0 38px, var(--pattern-ink) 39px 40px, transparent 41px 70px, var(--pattern-ink) 71px 72px, transparent 73px 104px, var(--pattern-ink) 105px 106px, transparent 107px 140px, var(--pattern-ink) 141px 142px, transparent 143px),
+    radial-gradient(ellipse at 10% 110%, transparent 0 60px, var(--pattern-ink) 61px 62px, transparent 63px 100px, var(--pattern-ink) 101px 102px, transparent 103px 150px, var(--pattern-ink) 151px 152px, transparent 153px);
+}
+
+/* Technical engineering grid. */
+@utility bg-tech-grid {
+  background-image:
+    linear-gradient(var(--pattern-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern-ink) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :root:lang(ar) body,
+  :root:lang(ar) h1,
+  :root:lang(ar) h2,
+  :root:lang(ar) h3,
+  :root:lang(ar) h4,
+  [lang="ar"] {
+    font-family: "Cairo", var(--font-sans);
+    letter-spacing: 0;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}

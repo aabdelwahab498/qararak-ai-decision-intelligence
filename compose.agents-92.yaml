@@ -1,0 +1,5 @@
+services:
+  backend:
+    image: qararak-backend:agents-92-fixed
+    environment:
+      ENABLE_ORCHESTRATOR_WORKER: "false"

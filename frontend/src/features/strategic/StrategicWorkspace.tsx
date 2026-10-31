@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, Plus, Save, Globe2, Library, ChartNoAxesCombined, ShieldCheck, Bot } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Progress } from "@/components/ui/progress";
+import { PageHeader } from "@/components/common/ui-states";
+import { useI18n } from "@/i18n";
+import type { StrategicAssessment } from "@/types/domain";
+import { strategicApi } from "@/lib/api/strategic";
+import { Field, Choice, FormGrid, Notice, EvidenceLinks } from "./fields";
+import { definitionSchema, newAssessment, STRATEGIC_CATEGORIES, sourceReliability, isStale } from "./logic";
+import { EvidenceWorkspace } from "./EvidenceWorkspace";
+import { AnalysisWorkspace, ComparisonWorkspace } from "./AnalysisWorkspaces";
+import { ReportWorkspace } from "./ReportWorkspace";
+import { useStrategicDrafts } from "./context";
+
+export type WorkspaceSection = "overview" | "assessment" | "indicators" | "findings" | "scenarios" | "evidence" | "comparison" | "reports";
+export function StrategicWorkspace({ section }: { section: WorkspaceSection }) {
+  const { t, formatDate } = useI18n();
+  const { assessments, setAssessments, selected, setSelected } = useStrategicDrafts();
+  const [message, setMessage] = useState("");
+  const [question, setQuestion] = useState(""); const [aiSources, setAiSources] = useState<string[]>([]);
+  const a = assessments.find((entry) => entry.id === selected) ?? assessments[0];
+  if (!a) return null;
+  function update(next: StrategicAssessment, action: StrategicAssessment["audit"][number]["action"], target: string, rationale = "") {
+    setAssessments((items) => items.map((item) => item.id === next.id ? { ...next, audit: [...item.audit, { id: crypto.randomUUID(), at: new Date().toISOString(), action, target, rationale }] } : item));
+  }
+  function edit<K extends keyof StrategicAssessment>(key: K, value: StrategicAssessment[K]) { setAssessments((items) => items.map((item) => item.id === selected ? { ...item, [key]: value } : item)); }
+  const tabs: WorkspaceSection[] = ["overview", "assessment", "indicators", "findings", "scenarios", "evidence", "comparison", "reports"];
+  const covered = a.categories.filter((category) => a.evidence.some((e) => e.indicator === category && e.reviewStatus === "analyst_checked" && e.accessibility === "accessible")).length;
+  const coverage = a.categories.length ? Math.round(covered / a.categories.length * 100) : 0;
+  return <div className="space-y-6">
+    <Button variant="ghost" asChild className="px-0"><Link to="/analyses"><ArrowLeft className="rtl:rotate-180" />{t("strategic.back")}</Link></Button>
+    <PageHeader title={t("strategic.title")} description={t("strategic.description")} />
+    <p className="text-xs font-medium text-primary">{t("strategic.scope")}</p>
+    <div className="flex flex-wrap items-end gap-3"><div className="min-w-48 flex-1"><Choice label={t("strategic.select")} value={selected} onChange={(v) => { setSelected(v); setMessage(""); }} options={assessments.map((item, n) => ({ value: item.id, label: item.title || `${t("strategic.untitled")} ${n + 1}` }))} /></div><Button variant="outline" onClick={() => { const id = crypto.randomUUID(); setAssessments((items) => [...items, newAssessment(id)]); setSelected(id); setMessage(""); }}><Plus />{t("strategic.new")}</Button><Button onClick={async () => { try { await strategicApi.saveAssessment(a); } catch { setMessage(t("strategic.saveUnavailable")); } }}><Save />{t("strategic.save")}</Button></div>
+    <Notice>{message || t("strategic.persistence")}</Notice>
+    <Tabs value={section}><TabsList className="grid h-auto w-full grid-cols-2 gap-1 rounded-md bg-muted p-1 sm:grid-cols-4">{tabs.map((tab) => <TabsTrigger key={tab} value={tab} asChild className="min-h-11 whitespace-normal px-3 py-2 text-center"><Link to={tab === "overview" ? "/analyses/strategic" : tab === "assessment" ? "/analyses/strategic/assessment" : tab === "indicators" ? "/analyses/strategic/indicators" : tab === "findings" ? "/analyses/strategic/findings" : tab === "scenarios" ? "/analyses/strategic/scenarios" : tab === "evidence" ? "/analyses/strategic/evidence" : tab === "comparison" ? "/analyses/strategic/comparison" : "/analyses/strategic/reports"}>{t(`strategic.tabs.${tab}`)}</Link></TabsTrigger>)}</TabsList></Tabs>
+    <p className="text-xs text-muted-foreground">{t("strategic.unsaved")}</p>
+    {section === "overview" && <div className="space-y-8"><div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{[{ icon: Library, label: "sources", value: a.evidence.length }, { icon: ChartNoAxesCombined, label: "indicators", value: a.indicators.length }, { icon: ShieldCheck, label: "findings", value: a.findings.length }, { icon: Globe2, label: "gaps", value: a.categories.length - covered }].map((item) => <article key={item.label} className="rounded-md border bg-card p-5"><item.icon className="mb-4 size-5 text-primary" /><p className="text-3xl font-semibold">{item.value}</p><p className="mt-1 text-sm text-muted-foreground">{t(`strategic.${item.label as "sources" | "indicators" | "findings" | "gaps"}`)}</p></article>)}</div><section className="space-y-4"><h2 className="text-xl font-semibold">{t("strategic.coverage")}</h2><div className="flex items-center gap-4"><Progress value={coverage} className="flex-1" aria-label={t("strategic.coverage")} /><span className="text-sm">{coverage}%</span></div><div className="grid gap-x-8 sm:grid-cols-2">{a.categories.map((category) => <div key={category} className="flex justify-between gap-4 border-b py-4 text-sm"><span>{t(`strategic.categories.${category}`)}</span><span className="shrink-0 text-muted-foreground">{a.evidence.filter((e) => e.indicator === category).length}</span></div>)}</div></section><section className="space-y-3 border-t pt-5"><h2 className="text-lg font-semibold">{t("strategic.sourceReliability")}</h2><p className="text-sm text-muted-foreground">{t("strategic.sourceNotClaim")}</p><div className="flex flex-wrap gap-5 text-sm">{(["high", "moderate", "low", "insufficient"] as const).map((level) => <p key={level}>{t(`strategic.confidence.${level}`)}: {a.evidence.filter((e) => sourceReliability(e, a.qualityWeights).level === level).length}</p>)}</div><p className="text-sm text-warning">{t("strategic.stale")}: {a.evidence.filter((e) => isStale(e.publishedAt, a.cutoffAt, a.staleAfterDays)).length}</p></section></div>}
+    {section === "assessment" && <section className="space-y-6"><h2 className="text-xl font-semibold">{t("strategic.tabs.assessment")}</h2><FormGrid>{(["title", "entity", "question", "topic", "geography", "horizon", "startAt", "endAt", "cutoffAt", "context", "assumptions"] as const).map((key) => <Field key={key} label={t(`strategic.fields.${key}`)} value={a[key]} onChange={(v) => edit(key, v)} type={key.endsWith("At") ? "date" : "text"} multiline={key === "question" || key === "context" || key === "assumptions"} required={["title", "entity", "question", "startAt", "endAt"].includes(key)} />)}</FormGrid><fieldset><legend className="mb-3 font-medium">{t("strategic.fields.languages")}</legend><div className="flex gap-6">{(["ar", "en"] as const).map((language) => <label key={language} className="flex items-center gap-2 text-sm"><Checkbox checked={a.languages.includes(language)} onCheckedChange={(checked) => edit("languages", checked === true ? [...a.languages, language] : a.languages.filter((l) => l !== language))} />{t(language === "ar" ? "strategic.languageAr" : "strategic.languageEn")}</label>)}</div></fieldset><fieldset><legend className="mb-4 font-semibold">{t("strategic.chooseCategories")}</legend><div className="grid gap-5 sm:grid-cols-2">{STRATEGIC_CATEGORIES.map((category) => <label key={category} className="flex items-start gap-3 border-b pb-4"><Checkbox checked={a.categories.includes(category)} onCheckedChange={(checked) => edit("categories", checked === true ? [...a.categories, category] : a.categories.filter((c) => c !== category))} /><span><span className="text-sm font-medium">{t(`strategic.categories.${category}`)}</span><span className="mt-1 block text-xs text-muted-foreground">{t(`strategic.categoryDescriptions.${category}`)}</span></span></label>)}</div></fieldset><Button onClick={() => { if (!definitionSchema.safeParse(a).success || !a.languages.length || !a.categories.length) { setMessage(t("strategic.invalidDefinition")); return; } update(a, "definition", a.title); setMessage(t("strategic.definitionSaved")); }}>{t("strategic.apply")}</Button></section>}
+    {section === "evidence" && <EvidenceWorkspace key={a.id} assessment={a} update={update} />}
+    {(section === "findings" || section === "indicators" || section === "scenarios") && <AnalysisWorkspace key={`${a.id}-${section}`} mode={section} assessment={a} update={update} />}
+    {section === "comparison" && <ComparisonWorkspace key={a.id} assessment={a} />}
+    {section === "reports" && <ReportWorkspace key={a.id} assessment={a} update={update} />}
+    <section className="space-y-4 border-t pt-6"><h2 className="flex items-center gap-2 text-lg font-semibold"><Bot className="size-5 text-primary" />{t("strategic.aiTitle")}</h2><p className="text-sm text-muted-foreground">{t("strategic.aiUnavailable")}</p><EvidenceLinks label={t("strategic.ask")} evidence={a.evidence} value={aiSources} onChange={setAiSources} /><Field label={t("strategic.question")} value={question} onChange={setQuestion} /><Button variant="outline" onClick={() => setMessage(t("strategic.aiError"))}>{t("strategic.aiAction")}</Button></section>
+    <details className="border-t pt-5"><summary className="cursor-pointer text-sm font-medium">{t("strategic.auditTitle")}</summary><p className="my-3 text-xs text-muted-foreground">{t("strategic.auditNote")}</p>{a.audit.length === 0 ? <p className="text-sm text-muted-foreground">{t("strategic.noAudit")}</p> : a.audit.map((event) => <p key={event.id} className="border-b py-3 text-xs"><span>{formatDate(event.at)} · {t(`strategic.auditActions.${event.action}`)}</span><bdi className="ms-2">{event.target} {event.rationale}</bdi></p>)}</details>
+  </div>;
+}

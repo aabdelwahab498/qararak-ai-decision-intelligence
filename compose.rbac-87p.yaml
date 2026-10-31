@@ -1,0 +1,3 @@
+services:
+  backend:
+    image: qararak-backend:rbac-87k

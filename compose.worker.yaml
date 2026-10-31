@@ -1,0 +1,24 @@
+services:
+  orchestrator-worker:
+    image: qararak-backend:agents-92-fixed
+    container_name: ai-decision-intelligence-worker-1
+    command:
+      - python
+      - -m
+      - app.orchestration.worker
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      ENABLE_ORCHESTRATOR_WORKER: "false"
+      WORKER_MAX_POLLS: "0"
+    networks:
+      - adi_internal
+    mem_limit: 1g
+    stop_grace_period: 30s
+
+networks:
+  adi_internal:
+    external: true
+    name: ai-decision-intelligence_adi_internal

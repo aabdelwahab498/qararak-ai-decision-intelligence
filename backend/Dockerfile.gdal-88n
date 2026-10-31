@@ -1,0 +1,17 @@
+FROM qararak-backend:rbac-87k
+
+USER root
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       gdal-bin=3.6.2+dfsg-1+b2 \
+       libgdal-dev=3.6.2+dfsg-1+b2 \
+       build-essential \
+    && python -m pip install --no-cache-dir \
+       --no-build-isolation \
+       "GDAL==3.6.2" \
+    && python -c "from osgeo import gdal; print('GDAL VERSION:', gdal.VersionInfo('--version'))" \
+    && apt-get purge -y --auto-remove build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+USER appuser

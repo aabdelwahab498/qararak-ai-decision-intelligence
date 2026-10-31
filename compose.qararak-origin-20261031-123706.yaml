@@ -1,0 +1,5 @@
+services:
+  backend:
+    image: "qararak-backend:registration-20261031-122555"
+    environment:
+      ALLOWED_ORIGINS: "[\"http://localhost:4820\", \"http://localhost:4822\", \"http://localhost:4823\", \"https://qararak.nextnext-gen.com\"]"

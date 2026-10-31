@@ -1,0 +1,12 @@
+FROM qararak-backend:gdal-88n
+
+USER root
+
+COPY independent_agents.py /app/phase89_independent_agents.py
+COPY register_agents.py /tmp/register_agents.py
+
+RUN python /tmp/register_agents.py && \
+    rm /tmp/register_agents.py && \
+    chmod 644 /app/phase89_independent_agents.py
+
+USER appuser

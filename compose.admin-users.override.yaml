@@ -1,0 +1,3 @@
+services:
+  backend:
+    image: qararak-backend:admin-users-20261031-111551

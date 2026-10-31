@@ -1,0 +1,3297 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Decision Intelligence Backend",
+    "version": "0.1.0-phase1"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "description": "Service health check.\nVerifies that FastAPI is running and verifies active connectivity to PostgreSQL.",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "description": "Service health check.\nVerifies that FastAPI is running and verifies active connectivity to PostgreSQL.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Login",
+        "description": "Authenticates operator with username and password.\nIssues a server-side session referenced by an opaque HttpOnly cookie.",
+        "operationId": "login_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Login",
+        "description": "Authenticates operator with username and password.\nIssues a server-side session referenced by an opaque HttpOnly cookie.",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Logout",
+        "description": "Revokes the current server-side session in PostgreSQL and clears the cookie.",
+        "operationId": "logout_auth_logout_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Logout",
+        "description": "Revokes the current server-side session in PostgreSQL and clears the cookie.",
+        "operationId": "logout_api_v1_auth_logout_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Me",
+        "description": "Returns current authenticated operator identity.\nDerived strictly from verified server-side session context.",
+        "operationId": "get_me_api_v1_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Me",
+        "description": "Returns current authenticated operator identity.\nDerived strictly from verified server-side session context.",
+        "operationId": "get_me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses": {
+      "post": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Create Analysis",
+        "description": "Creates a new analysis.\nAccepts hybrid request casing (snake_case language fields + camelCase domain fields).\nSupports optional Idempotency-Key header.",
+        "operationId": "create_analysis_api_v1_analyses_post",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAnalysisRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "List Analyses",
+        "description": "Lists analyses matching the exact wrapper shape: {\"items\": [...], \"total\": count}.\nSupports dual pagination parameters (page/page_size and skip/limit).",
+        "operationId": "list_analyses_api_v1_analyses_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional status filter",
+              "title": "Status"
+            },
+            "description": "Optional status filter"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional category filter",
+              "title": "Category"
+            },
+            "description": "Optional category filter"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Page number (1-based)",
+              "title": "Page"
+            },
+            "description": "Page number (1-based)"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Items per page",
+              "title": "Page Size"
+            },
+            "description": "Items per page"
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Number of items to skip",
+              "title": "Skip"
+            },
+            "description": "Number of items to skip"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum items to return",
+              "title": "Limit"
+            },
+            "description": "Maximum items to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAnalysesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{id}": {
+      "get": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Get Analysis",
+        "description": "Retrieves an analysis by ID.\nPreserves invariant: evidence is always returned as a non-null list.",
+        "operationId": "get_analysis_api_v1_analyses__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{id}/submit": {
+      "post": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Submit Analysis",
+        "description": "Submits a draft analysis for human review.\nEnforces author ownership and entity completeness (>= 2 alternatives, >= 1 criterion).",
+        "operationId": "submit_analysis_api_v1_analyses__id__submit_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{id}/orchestrate": {
+      "post": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Orchestrate Analysis Lifecycle",
+        "description": "Executes the full multi-agent decision intelligence lifecycle (ADR-009 Phase 3D):\nAnalysis Submission -> Central Orchestrator -> Specialized Agents -> QA Validation -> Recommendation -> Human Review.",
+        "operationId": "orchestrate_analysis_lifecycle_api_v1_analyses__id__orchestrate_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "include_terrain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Explicit flag to force include/exclude GDAL terrain analysis",
+              "title": "Include Terrain"
+            },
+            "description": "Explicit flag to force include/exclude GDAL terrain analysis"
+          },
+          {
+            "name": "max_concurrency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 8,
+              "minimum": 1,
+              "description": "Maximum concurrent tasks",
+              "default": 4,
+              "title": "Max Concurrency"
+            },
+            "description": "Maximum concurrent tasks"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifecycleExecutionResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{id}/results": {
+      "get": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Get Analysis Lifecycle Results",
+        "description": "Retrieves the latest authoritative multi-agent lifecycle execution results\n(including all six agent outputs, stage execution statuses, QA findings,\nand recommendation briefing) for an analysis.\nEnforces role restrictions and object-level ownership authorization.",
+        "operationId": "get_analysis_lifecycle_results_api_v1_analyses__id__results_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisLifecycleResultsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{id}/review": {
+      "post": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Submit Review",
+        "description": "Submits a human review decision with:\n1. Separation of duties: Analysis author cannot review own work (HTTP 403).\n2. Concurrency control: Row-level pessimistic locking (SELECT ... FOR UPDATE).\n3. Conflict detection: Returns HTTP 409 if analysis is already finalized.",
+        "operationId": "submit_review_api_v1_analyses__id__review_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HumanReviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{id}/reviews": {
+      "get": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Get Analysis Reviews",
+        "description": "Returns the complete append-only review audit history for an analysis.\nEnforces role and object-level visibility restrictions.",
+        "operationId": "get_analysis_reviews_api_v1_analyses__id__reviews_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListReviewsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyses/{id}/audit": {
+      "get": {
+        "tags": [
+          "Analyses"
+        ],
+        "summary": "Get Analysis Audit Events",
+        "description": "Returns paginated, sanitized governance audit events for an analysis.\nStrictly omits full 'lifecycleResult' blobs and credentials/secrets.\nEnforces role restrictions and object-level ownership/visibility rules.",
+        "operationId": "get_analysis_audit_events_api_v1_analyses__id__audit_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number (1-based)",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number (1-based)"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Items per page (bounded max 100)",
+              "default": 20,
+              "title": "Page Size"
+            },
+            "description": "Items per page (bounded max 100)"
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Number of items to skip",
+              "title": "Skip"
+            },
+            "description": "Number of items to skip"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum items to return (bounded max 100)",
+              "title": "Limit"
+            },
+            "description": "Maximum items to return (bounded max 100)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAuditEventsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agents": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "List Registered Agents",
+        "description": "Lists all registered, approved agents and their declared capabilities.\nRequires an authenticated user session.",
+        "operationId": "list_registered_agents_api_v1_agents_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAgentsApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agents/{agent_id}": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Get Agent Manifest",
+        "description": "Retrieves the complete manifest, schemas, and limits of a specific agent.\nReturns HTTP 404 if the agent identifier is not registered.",
+        "operationId": "get_agent_manifest_api_v1_agents__agent_id__get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Stable agent slug identifier",
+              "title": "Agent Id"
+            },
+            "description": "Stable agent slug identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentManifest"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agents/{agent_id}/execute": {
+      "post": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "Execute Agent Directly",
+        "description": "Directly validates and executes the specified approved agent without an orchestrator.\nRequires role 'analyst' or 'administrator'.\nValidates input parameters against declared JSON schemas before execution.\nLogs execution telemetry and audit records to PostgreSQL.",
+        "operationId": "execute_agent_directly_api_v1_agents__agent_id__execute_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Stable agent slug identifier",
+              "title": "Agent Id"
+            },
+            "description": "Stable agent slug identifier"
+          },
+          {
+            "name": "X-Correlation-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Correlation-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecuteAgentApiRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentTaskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/workflows": {
+      "post": {
+        "tags": [
+          "Orchestrator"
+        ],
+        "summary": "Submit Workflow Execution Background",
+        "description": "Submits a validated multi-agent workflow DAG for asynchronous durable background execution.\n- Idempotency: Protected against repeated submission via Idempotency-Key header.\n- Rejects invalid DAGs, cycles, missing dependencies, and unregistered agents before dispatch.\n- Persists execution state and user ownership durably in PostgreSQL (status=PENDING).\n- Commits the database transaction BEFORE returning HTTP 202 Accepted.\n- Runs independently of the originating HTTP request in a PostgreSQL-backed background worker.",
+        "operationId": "submit_workflow_execution_background_api_v1_orchestrator_workflows_post",
+        "parameters": [
+          {
+            "name": "X-Correlation-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Correlation-Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitWorkflowRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowExecutionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/workflows/run": {
+      "post": {
+        "tags": [
+          "Orchestrator"
+        ],
+        "summary": "Submit Workflow Execution Sync",
+        "description": "Submits a validated multi-agent workflow DAG for synchronous execution (Slice 5 compatibility).",
+        "operationId": "submit_workflow_execution_sync_api_v1_orchestrator_workflows_run_post",
+        "parameters": [
+          {
+            "name": "X-Correlation-ID",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Correlation-Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitWorkflowRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowExecutionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/workflows/{execution_id}": {
+      "get": {
+        "tags": [
+          "Orchestrator"
+        ],
+        "summary": "Get Workflow Execution",
+        "description": "Retrieves the authoritative persistent execution status and tasks of a workflow.\nStrictly verifies ownership: non-administrators cannot access another user's execution.",
+        "operationId": "get_workflow_execution_api_v1_orchestrator_workflows__execution_id__get",
+        "parameters": [
+          {
+            "name": "execution_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique workflow execution ID",
+              "title": "Execution Id"
+            },
+            "description": "Unique workflow execution ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowExecutionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orchestrator/workflows/{execution_id}/tasks": {
+      "get": {
+        "tags": [
+          "Orchestrator"
+        ],
+        "summary": "Get Workflow Tasks",
+        "description": "Retrieves task statuses, confirmed results, and failure details for a workflow.\nEnforces strict ownership scoping: non-administrators cannot inspect another user's tasks.",
+        "operationId": "get_workflow_tasks_api_v1_orchestrator_workflows__execution_id__tasks_get",
+        "parameters": [
+          {
+            "name": "execution_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Unique workflow execution ID",
+              "title": "Execution Id"
+            },
+            "description": "Unique workflow execution ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowTasksListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentEvidenceFinding": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "sourceType": {
+            "type": "string",
+            "title": "Sourcetype",
+            "default": "report"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "publishedDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publisheddate"
+          },
+          "credibility": {
+            "type": "string",
+            "title": "Credibility",
+            "description": "'high', 'medium', or 'low'",
+            "default": "medium"
+          },
+          "confidenceScore": {
+            "type": "number",
+            "title": "Confidencescore",
+            "default": 0.85
+          },
+          "keyFindings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keyfindings"
+          },
+          "rawExcerpt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rawexcerpt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "source"
+        ],
+        "title": "AgentEvidenceFinding",
+        "description": "Structured evidence entity returned by evidence-producing agents."
+      },
+      "AgentLimits": {
+        "properties": {
+          "defaultTimeoutSeconds": {
+            "type": "number",
+            "title": "Defaulttimeoutseconds",
+            "default": 15.0
+          },
+          "maxTimeoutSeconds": {
+            "type": "number",
+            "title": "Maxtimeoutseconds",
+            "default": 30.0
+          },
+          "maxRetries": {
+            "type": "integer",
+            "title": "Maxretries",
+            "default": 3
+          }
+        },
+        "type": "object",
+        "title": "AgentLimits"
+      },
+      "AgentManifest": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Globally unique agent slug identifier (e.g., 'evidence-retrieval-agent')"
+          },
+          "contractVersion": {
+            "type": "string",
+            "title": "Contractversion",
+            "default": "1.0.0"
+          },
+          "implementationVersion": {
+            "type": "string",
+            "title": "Implementationversion",
+            "default": "1.0.0"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Category: 'evidence', 'document', 'risk', 'decision', 'report', 'qa'"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Human-readable display name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "Detailed scope and purpose of the agent"
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capabilities",
+            "description": "Declared capabilities"
+          },
+          "supportedTaskTypes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supportedtasktypes"
+          },
+          "inputSchema": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Inputschema"
+          },
+          "outputSchema": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Outputschema"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/AgentLimits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "name",
+          "description"
+        ],
+        "title": "AgentManifest",
+        "description": "Standard metadata and capability definition for a registered agent.\nConforms to Section D of the Backend & Agent Implementation Blueprint."
+      },
+      "AgentTaskError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "isRetryable": {
+            "type": "boolean",
+            "title": "Isretryable",
+            "default": false
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "AgentTaskError",
+        "description": "Structured failure representation for predictable client error handling."
+      },
+      "AgentTaskProvenance": {
+        "properties": {
+          "modelIdentifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelidentifier",
+            "default": "deterministic-rule-engine"
+          },
+          "processingTimeMs": {
+            "type": "integer",
+            "title": "Processingtimems",
+            "default": 0
+          },
+          "sourcesQueried": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sourcesqueried"
+          }
+        },
+        "type": "object",
+        "title": "AgentTaskProvenance",
+        "description": "Execution provenance, model information, and performance telemetry."
+      },
+      "AgentTaskResponse": {
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "title": "Taskid"
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "agentVersion": {
+            "type": "string",
+            "title": "Agentversion"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'succeeded' or 'failed'"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          },
+          "evidenceFindings": {
+            "items": {
+              "$ref": "#/components/schemas/AgentEvidenceFinding"
+            },
+            "type": "array",
+            "title": "Evidencefindings"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AgentTaskProvenance"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentTaskError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "taskId",
+          "agentId",
+          "agentVersion",
+          "status"
+        ],
+        "title": "AgentTaskResponse",
+        "description": "Standardized output returned upon agent task execution."
+      },
+      "AlternativeResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "origin"
+        ],
+        "title": "AlternativeResponse"
+      },
+      "AnalysisLifecycleResultsResponse": {
+        "properties": {
+          "analysisId": {
+            "type": "string",
+            "title": "Analysisid"
+          },
+          "analysisStatus": {
+            "type": "string",
+            "title": "Analysisstatus"
+          },
+          "hasResults": {
+            "type": "boolean",
+            "title": "Hasresults"
+          },
+          "lifecycleResult": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LifecycleExecutionResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysisId",
+          "analysisStatus",
+          "hasResults"
+        ],
+        "title": "AnalysisLifecycleResultsResponse",
+        "description": "Read-only response wrapper for retrieving persisted multi-agent lifecycle results."
+      },
+      "AnalysisResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "objective": {
+            "type": "string",
+            "title": "Objective"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          },
+          "constraints": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Constraints"
+          },
+          "timeHorizon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timehorizon"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "inputLanguage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inputlanguage"
+          },
+          "documentLanguage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documentlanguage"
+          },
+          "analysisLanguage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysislanguage"
+          },
+          "reportLanguage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reportlanguage"
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "authorId": {
+            "type": "string",
+            "title": "Authorid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "riskScore": {
+            "type": "number",
+            "title": "Riskscore"
+          },
+          "requiresHumanReview": {
+            "type": "boolean",
+            "title": "Requireshumanreview"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedat"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceResponse"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/AlternativeResponse"
+            },
+            "type": "array",
+            "title": "Alternatives"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionResponse"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HumanReviewResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "objective",
+          "category",
+          "status",
+          "author",
+          "authorId",
+          "version",
+          "riskScore",
+          "requiresHumanReview",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "AnalysisResponse",
+        "description": "Standard analysis response entity formatted strictly in camelCase.\nPreserves invariant: evidence is always a non-null list."
+      },
+      "AuditEventResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "eventType": {
+            "type": "string",
+            "title": "Eventtype"
+          },
+          "actorId": {
+            "type": "string",
+            "title": "Actorid"
+          },
+          "targetId": {
+            "type": "string",
+            "title": "Targetid"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "eventType",
+          "actorId",
+          "targetId",
+          "summary",
+          "createdAt"
+        ],
+        "title": "AuditEventResponse",
+        "description": "Sanitized read-only audit event representation for governance UI.\nNever exposes full lifecycleResult blobs or credentials/secrets."
+      },
+      "CreateAlternativeInput": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin",
+            "default": "user"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "CreateAlternativeInput"
+      },
+      "CreateAnalysisRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Objective"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "default": "general"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          },
+          "constraints": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Constraints"
+          },
+          "timeHorizon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timehorizon"
+          },
+          "input_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Language"
+          },
+          "document_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Language"
+          },
+          "analysis_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Language"
+          },
+          "report_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Language"
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/CreateAlternativeInput"
+            },
+            "type": "array",
+            "title": "Alternatives"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CreateCriterionInput"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/CreateEvidenceInput"
+            },
+            "type": "array",
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "objective"
+        ],
+        "title": "CreateAnalysisRequest",
+        "description": "Create Analysis request payload.\nSupports hybrid casing: snake_case for multilingual fields and camelCase for domain fields."
+      },
+      "CreateCriterionInput": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "'benefit' or 'cost'",
+            "default": "benefit"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight",
+            "description": "Criterion weight"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "minThreshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minthreshold"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "weight"
+        ],
+        "title": "CreateCriterionInput"
+      },
+      "CreateEvidenceInput": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "sourceType": {
+            "type": "string",
+            "title": "Sourcetype",
+            "default": "report"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "'fact' or 'assumption'",
+            "default": "fact"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "title": "Verificationstatus",
+            "default": "unverified"
+          },
+          "source_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Language"
+          },
+          "translation_status": {
+            "type": "string",
+            "title": "Translation Status",
+            "default": "original"
+          },
+          "originalText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Originaltext"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "source"
+        ],
+        "title": "CreateEvidenceInput",
+        "description": "Evidence item creation input.\nAccepts both camelCase and snake_case property aliases."
+      },
+      "CriterionResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "minThreshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minthreshold"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "weight"
+        ],
+        "title": "CriterionResponse"
+      },
+      "EvidenceResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "sourceType": {
+            "type": "string",
+            "title": "Sourcetype"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "title": "Verificationstatus"
+          },
+          "sourceLanguage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcelanguage"
+          },
+          "translationStatus": {
+            "type": "string",
+            "title": "Translationstatus"
+          },
+          "originalText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Originaltext"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "source",
+          "sourceType",
+          "kind",
+          "verificationStatus",
+          "translationStatus"
+        ],
+        "title": "EvidenceResponse"
+      },
+      "ExecuteAgentApiRequest": {
+        "properties": {
+          "taskType": {
+            "type": "string",
+            "title": "Tasktype",
+            "default": "extract_evidence"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Parameters"
+          },
+          "analysisContext": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysiscontext"
+          },
+          "analysisId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysisid"
+          },
+          "timeoutOverride": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 60.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeoutoverride"
+          }
+        },
+        "type": "object",
+        "title": "ExecuteAgentApiRequest",
+        "description": "Client request body for directly executing an agent."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HumanReviewResponse": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "analysisId": {
+            "type": "string",
+            "title": "Analysisid"
+          },
+          "reviewerId": {
+            "type": "string",
+            "title": "Reviewerid"
+          },
+          "reviewerName": {
+            "type": "string",
+            "title": "Reviewername"
+          },
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment"
+          },
+          "comments": {
+            "type": "string",
+            "title": "Comments"
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Reviewedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "analysisId",
+          "reviewerId",
+          "reviewerName",
+          "decision",
+          "comment",
+          "comments",
+          "reviewedAt"
+        ],
+        "title": "HumanReviewResponse"
+      },
+      "LifecycleExecutionResult": {
+        "properties": {
+          "analysisId": {
+            "type": "string",
+            "title": "Analysisid"
+          },
+          "executionId": {
+            "type": "string",
+            "title": "Executionid"
+          },
+          "correlationId": {
+            "type": "string",
+            "title": "Correlationid"
+          },
+          "analysisStatus": {
+            "type": "string",
+            "title": "Analysisstatus"
+          },
+          "workflowStatus": {
+            "type": "string",
+            "title": "Workflowstatus"
+          },
+          "stagesExecuted": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Stagesexecuted"
+          },
+          "terrainExecuted": {
+            "type": "boolean",
+            "title": "Terrainexecuted",
+            "default": false
+          },
+          "qaStatus": {
+            "type": "string",
+            "title": "Qastatus",
+            "default": "not_evaluated"
+          },
+          "canProceedToReview": {
+            "type": "boolean",
+            "title": "Canproceedtoreview",
+            "default": false
+          },
+          "blockingQaErrors": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Blockingqaerrors"
+          },
+          "recommendationStatus": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendationstatus"
+          },
+          "recommendedAlternative": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendedalternative"
+          },
+          "executiveSummary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Executivesummary"
+          },
+          "stageResults": {
+            "items": {
+              "$ref": "#/components/schemas/StageExecutionDetail"
+            },
+            "type": "array",
+            "title": "Stageresults"
+          },
+          "agentOutputs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Agentoutputs"
+          },
+          "executionLog": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Executionlog"
+          },
+          "completedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Completedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysisId",
+          "executionId",
+          "correlationId",
+          "analysisStatus",
+          "workflowStatus"
+        ],
+        "title": "LifecycleExecutionResult",
+        "description": "Authoritative outcome of an end-to-end multi-agent analysis lifecycle."
+      },
+      "ListAgentsApiResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AgentManifest"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "ListAgentsApiResponse"
+      },
+      "ListAnalysesResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AnalysisResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "ListAnalysesResponse",
+        "description": "List analyses wrapper shape required by client analyses.ts."
+      },
+      "ListAuditEventsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEventResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "default": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "title": "Pagesize",
+            "default": 20
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "ListAuditEventsResponse"
+      },
+      "ListReviewsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HumanReviewResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "ListReviewsResponse"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "MeResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "displayName": {
+            "type": "string",
+            "title": "Displayname"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "authenticated": {
+            "type": "boolean",
+            "title": "Authenticated",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "displayName",
+          "role"
+        ],
+        "title": "MeResponse"
+      },
+      "StageExecutionDetail": {
+        "properties": {
+          "stageNumber": {
+            "type": "integer",
+            "title": "Stagenumber"
+          },
+          "stageKey": {
+            "type": "string",
+            "title": "Stagekey"
+          },
+          "taskId": {
+            "type": "string",
+            "title": "Taskid"
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "agentName": {
+            "type": "string",
+            "title": "Agentname"
+          },
+          "taskType": {
+            "type": "string",
+            "title": "Tasktype"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "'succeeded', 'failed', 'cancelled', 'skipped', 'running', 'pending'"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          },
+          "evidenceFindings": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Evidencefindings"
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provenance"
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stageNumber",
+          "stageKey",
+          "taskId",
+          "agentId",
+          "agentName",
+          "taskType",
+          "status"
+        ],
+        "title": "StageExecutionDetail",
+        "description": "Authoritative per-stage execution status and output for each of the 6 specialized agents."
+      },
+      "SubmitResponse": {
+        "properties": {
+          "analysisId": {
+            "type": "string",
+            "title": "Analysisid"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Submittedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysisId",
+          "status",
+          "submittedAt"
+        ],
+        "title": "SubmitResponse"
+      },
+      "SubmitReviewRequest": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "title": "Decision",
+            "description": "'approved', 'rejected', or 'changes_requested'"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment",
+            "description": "Review rationale text"
+          },
+          "comments": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comments",
+            "description": "Frontend plural alias"
+          },
+          "reviewerName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewername",
+            "description": "Client display string (ignored for auth)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "title": "SubmitReviewRequest",
+        "description": "Review submission payload.\nSupports either 'comment' or 'comments' for frontend compatibility.\nAny client-provided 'reviewerName' or 'reviewerId' is ignored for identity verification."
+      },
+      "SubmitWorkflowRequest": {
+        "properties": {
+          "executionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Executionid",
+            "description": "Optional caller-specified execution ID. Generated if omitted."
+          },
+          "workflowVersion": {
+            "type": "string",
+            "title": "Workflowversion",
+            "description": "Semantic version of the workflow definition",
+            "default": "1.0.0"
+          },
+          "correlationId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correlationid",
+            "description": "Optional correlation ID for distributed tracing. Reuses X-Correlation-ID header if omitted."
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowTaskInputSchema"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Tasks",
+            "description": "List of tasks forming the workflow DAG (bounded to 20 tasks per workflow)"
+          },
+          "maxConcurrency": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Maxconcurrency",
+            "description": "Maximum concurrent tasks executed simultaneously (bounded 1..8)",
+            "default": 4
+          },
+          "timeoutOverride": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 120.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeoutoverride",
+            "description": "Optional global timeout override in seconds"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata",
+            "description": "Additional caller metadata associated with the workflow execution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tasks"
+        ],
+        "title": "SubmitWorkflowRequest",
+        "description": "Request payload to submit a validated workflow DAG for durable execution."
+      },
+      "TaskDependencySchema": {
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "title": "Taskid",
+            "description": "Target prerequisite task ID"
+          },
+          "requiredStatus": {
+            "type": "string",
+            "title": "Requiredstatus",
+            "description": "Required status of prerequisite task before dependent is eligible",
+            "default": "succeeded"
+          }
+        },
+        "type": "object",
+        "required": [
+          "taskId"
+        ],
+        "title": "TaskDependencySchema",
+        "description": "Dependency requirement between workflow tasks."
+      },
+      "UserResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "displayName": {
+            "type": "string",
+            "title": "Displayname"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "displayName",
+          "role"
+        ],
+        "title": "UserResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WorkflowExecutionResponse": {
+        "properties": {
+          "executionId": {
+            "type": "string",
+            "title": "Executionid"
+          },
+          "workflowVersion": {
+            "type": "string",
+            "title": "Workflowversion"
+          },
+          "correlationId": {
+            "type": "string",
+            "title": "Correlationid"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "createdAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Createdat"
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updatedat"
+          },
+          "ownerId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ownerid"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowTaskResponse"
+            },
+            "type": "array",
+            "title": "Tasks"
+          },
+          "executionLog": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Executionlog"
+          }
+        },
+        "type": "object",
+        "required": [
+          "executionId",
+          "workflowVersion",
+          "correlationId",
+          "status",
+          "version"
+        ],
+        "title": "WorkflowExecutionResponse",
+        "description": "Complete authoritative representation of a durable workflow execution."
+      },
+      "WorkflowTaskInputSchema": {
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Taskid",
+            "description": "Unique task identifier"
+          },
+          "agentId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Agentid",
+            "description": "Registered agent ID"
+          },
+          "taskType": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Tasktype",
+            "description": "Agent task type capability"
+          },
+          "parameters": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Parameters",
+            "description": "Task execution parameters"
+          },
+          "dependencies": {
+            "items": {
+              "$ref": "#/components/schemas/TaskDependencySchema"
+            },
+            "type": "array",
+            "title": "Dependencies",
+            "description": "Prerequisite dependencies required before task execution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "taskId",
+          "agentId",
+          "taskType"
+        ],
+        "title": "WorkflowTaskInputSchema",
+        "description": "Specification of an individual task in a workflow submission."
+      },
+      "WorkflowTaskResponse": {
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "title": "Taskid"
+          },
+          "agentId": {
+            "type": "string",
+            "title": "Agentid"
+          },
+          "taskType": {
+            "type": "string",
+            "title": "Tasktype"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "stepOrder": {
+            "type": "integer",
+            "title": "Steporder",
+            "default": 0
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "default": 1
+          },
+          "dependencies": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Dependencies"
+          },
+          "resultStatus": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resultstatus"
+          },
+          "resultData": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resultdata"
+          },
+          "resultError": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resulterror"
+          },
+          "isAmbiguousOutcome": {
+            "type": "boolean",
+            "title": "Isambiguousoutcome",
+            "default": false
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "taskId",
+          "agentId",
+          "taskType",
+          "status"
+        ],
+        "title": "WorkflowTaskResponse",
+        "description": "Authoritative task status, version, confirmed results, and failure details."
+      },
+      "WorkflowTasksListResponse": {
+        "properties": {
+          "executionId": {
+            "type": "string",
+            "title": "Executionid"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/WorkflowTaskResponse"
+            },
+            "type": "array",
+            "title": "Tasks"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "executionId",
+          "tasks",
+          "total"
+        ],
+        "title": "WorkflowTasksListResponse",
+        "description": "Task collection for a specific workflow execution."
+      }
+    }
+  }
+}
